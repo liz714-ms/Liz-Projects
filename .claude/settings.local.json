@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open -a \"Google Chrome\" \"file:///Users/liz/Liz-Projects/senate-majority-pac/index.html\")",
+      "WebFetch(domain:www.senatemajority.com)",
+      "WebSearch",
+      "WebFetch(domain:senatemajority.com)",
+      "WebFetch(domain:www.cdnfonts.com)",
+      "WebFetch(domain:thesocialcat.com)",
+      "WebFetch(domain:newsroom.tiktok.com)",
+      "WebFetch(domain:jamestalarico.com)",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:daltoday.6amcity.com)",
+      "Bash(brew install:*)",
+      "Bash(brew list:*)",
+      "Bash(python3 -c \":*)",
+      "Bash(gh auth:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

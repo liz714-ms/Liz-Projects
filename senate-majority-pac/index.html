@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senate Majority PAC × Middle Seat — 2026 Media Proposal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/caderia-133012" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Senate Majority PAC brand blues */
+      --smp-dark:   #083053;
+      --smp-blue:   #2487BE;
+      --smp-light:  #4D9FCC;
+
+      /* Backgrounds derived from SMP navy */
+      --bg-primary: #020D1A;
+      --bg-mid:     #041F35;
+      --bg-card:    rgba(8, 48, 83, 0.45);
+
+      /* Text */
+      --white:       #ffffff;
+      --white-dim:   rgba(255,255,255,0.65);
+      --white-dimmer:rgba(255,255,255,0.35);
+
+      /* Texas gold — 3rd accent */
+      --gold:         #D4961A;
+      --gold-dim:     rgba(212, 150, 26, 0.25);
+
+      /* Borders using SMP blue tints */
+      --border:       rgba(36, 135, 190, 0.15);
+      --border-strong:rgba(36, 135, 190, 0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP NAV ── */
+    #topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 52px;
+      background: rgba(2, 13, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    #topbar .brands {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #topbar .brands .smp-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    #topbar .brands .sep {
+      color: var(--smp-light);
+      opacity: 0.6;
+      font-size: 11px;
+    }
+    #topbar .brands .ms-name {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white-dimmer);
+    }
+    #topbar .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    #slide-counter {
+      font-size: 11px;
+      color: var(--white-dimmer);
+      letter-spacing: 0.06em;
+    }
+    #pdf-btn {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      background: rgba(36,135,190,0.1);
+      border: 1px solid var(--border-strong);
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    #pdf-btn:hover { background: rgba(36,135,190,0.22); color: var(--white); }
+
+    /* ── NAV DOTS ── */
+    #nav-dots {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s;
+      border: none;
+      padding: 0;
+    }
+    .dot.active {
+      background: var(--smp-blue);
+      transform: scale(1.7);
+    }
+    .dot:hover { background: rgba(255,255,255,0.55); }
+
+    /* ── DECK ── */
+    #deck {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100vh;
+    }
+
+    .slide {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 80px 40px;
+      position: relative;
+    }
+    .slide + .slide { border-top: 1px solid var(--border); }
+
+    /* ── SHARED TYPOGRAPHY ── */
+    .eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--smp-light);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Caderia', 'Rye', serif;
+      font-size: clamp(38px, 5.5vw, 84px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+    }
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 4vw, 58px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    p { color: var(--white-dim); line-height: 1.7; }
+    .accent-rule {
+      width: 44px; height: 3px;
+      background: var(--smp-blue);
+      margin-bottom: 28px;
+    }
+
+    /* ── CARDS ── */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .card-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .stat-block {
+      border-left: 3px solid var(--smp-blue);
+      padding-left: 20px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.2vw, 48px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 12px; color: var(--white-dim); line-height: 1.4; }
+
+    /* ── BULLET LIST ── */
+    .bullet-list { list-style: none; margin-top: 14px; }
+    .bullet-list li {
+      padding: 5px 0;
+      color: var(--white-dim);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+    .bullet-list li::before {
+      content: "→";
+      color: var(--smp-blue);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── FLOW DIAGRAM ── */
+    .flow-row {
+      display: flex;
+      align-items: center;
+      margin-top: 32px;
+    }
+    .flow-node {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+    .flow-arrow {
+      width: 28px;
+      text-align: center;
+      color: var(--white-dimmer);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .flow-node .fn-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--smp-light); margin-bottom: 5px; }
+    .flow-node .fn-title { font-size: 13px; font-weight: 600; }
+    .flow-node .fn-note  { font-size: 11px; color: var(--white-dimmer); margin-top: 4px; }
+
+    /* ── PROCESS ── */
+    .process-steps { display: flex; flex-direction: column; margin-top: 36px; }
+    .process-step  { display: flex; gap: 24px; align-items: flex-start; padding: 18px 0; border-top: 1px solid var(--border); }
+    .step-circle {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--smp-blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: var(--smp-blue);
+      flex-shrink: 0;
+    }
+    .step-title { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .step-desc  { font-size: 13px; color: var(--white-dim); }
+
+    /* ── TEAM ── */
+    .team-grid { display: flex; gap: 32px; margin-top: 24px; justify-content: center; flex-wrap: wrap; }
+    .team-card  { max-width: 240px; text-align: center; }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--smp-dark), var(--smp-blue));
+      border: 2px solid var(--border-strong);
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; color: var(--white-dimmer);
+      letter-spacing: 0.06em;
+    }
+    .team-name   { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .team-pronouns { font-size: 11px; color: var(--white-dimmer); margin-bottom: 4px; }
+    .team-title  { font-size: 11px; color: var(--smp-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .team-bio    { font-size: 12px; color: var(--white-dim); line-height: 1.6; }
+
+    /* ── PRICING ── */
+    .pricing-table { width: 100%; margin-top: 32px; border-collapse: collapse; }
+    .pricing-table th {
+      text-align: left;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--smp-light);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .pricing-table td {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--white-dim);
+    }
+    .pricing-table td:first-child { color: var(--white); font-weight: 500; }
+    .pricing-table td:last-child  { text-align: right; color: var(--smp-light); font-weight: 600; }
+
+    /* ── REFERENCES ── */
+    .ref-cards { display: flex; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
+    .ref-card {
+      flex: 1; min-width: 200px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px;
+    }
+    .ref-num   { font-size: 10px; font-weight: 700; color: var(--smp-blue); letter-spacing: 0.12em; margin-bottom: 8px; }
+    .ref-name  { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .ref-org   { font-size: 12px; color: var(--smp-light); margin-bottom: 5px; }
+    .ref-email { font-size: 12px; color: var(--white-dimmer); }
+
+    /* ── DIVERSITY STATS ── */
+    .div-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 32px; }
+    .div-stat { text-align: center; }
+    .div-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 2.8vw, 42px);
+      font-weight: 700;
+      color: var(--smp-light);
+      margin-bottom: 6px;
+    }
+    .div-label { font-size: 12px; color: var(--white-dim); line-height: 1.4; }
+
+    /* ── CALLOUT BLOCKS ── */
+    .callout-blocks { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 26px; }
+    .callout-block {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 18px;
+      background: rgba(36,135,190,0.05);
+    }
+    .callout-block .cb-icon  { font-size: 18px; margin-bottom: 7px; }
+    .callout-block .cb-title { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .callout-block .cb-desc  { font-size: 12px; color: var(--white-dim); }
+
+    /* ── STATE PILLS ── */
+    .map-callout {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 22px 26px;
+      margin-top: 32px;
+    }
+    .map-callout .mc-title { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--smp-light); margin-bottom: 10px; }
+    .state-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .state-pill {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 11px; border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      color: var(--white-dim);
+    }
+    .state-pill.target {
+      background: rgba(36,135,190,0.14);
+      border-color: rgba(36,135,190,0.45);
+      color: var(--white);
+    }
+    .state-pill.featured {
+      background: rgba(212,150,26,0.18);
+      border-color: rgba(212,150,26,0.6);
+      color: var(--gold);
+      font-size: 12px;
+      padding: 5px 14px;
+    }
+
+    /* ── TEXAS FLAG ── */
+    #slide-hero { position: relative; overflow: hidden; }
+    .texas-flag-wrap {
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52%;
+      max-width: 680px;
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .texas-flag {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 80px rgba(0,48,135,0.5))
+              drop-shadow(0 0 30px rgba(191,10,48,0.3));
+    }
+    /* Everything inside hero slide above the flag */
+    #slide-hero > *:not(.texas-flag-wrap) { position: relative; z-index: 1; }
+
+    /* ── SECTION LABELS ── */
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white-dimmer);
+      border-left: 2px solid var(--gold);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* ── HERO ── */
+    #slide-hero {
+      background:
+        linear-gradient(to right, rgba(2,13,26,0.97) 38%, rgba(2,13,26,0.72) 65%, rgba(2,13,26,0.35) 100%),
+        url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/James_Talarico_Press_Conference_%28cropped%29.jpg/800px-James_Talarico_Press_Conference_%28cropped%29.jpg') right center / contain no-repeat,
+        linear-gradient(to right, var(--bg-primary) 60%, #062240 100%);
+      justify-content: flex-end;
+      padding-bottom: 56px;
+    }
+    #slide-hero .eyebrow { color: var(--gold); }
+    #slide-hero .accent-rule { background: var(--gold); }
+    #slide-hero .hero-meta {
+      font-size: 12px;
+      color: var(--white-dimmer);
+      letter-spacing: 0.05em;
+      margin-top: 28px;
+    }
+    #slide-hero .hero-meta span { margin-right: 20px; }
+    #slide-hero h1 { max-width: 700px; }
+    #slide-hero .sub {
+      font-size: clamp(14px, 1.6vw, 18px);
+      color: var(--white-dim);
+      max-width: 500px;
+      margin-top: 18px;
+      font-weight: 300;
+    }
+    #slide-hero .candidate-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(212,150,26,0.12);
+      border: 1px solid rgba(212,150,26,0.35);
+      border-radius: 4px;
+      padding: 7px 14px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      width: fit-content;
+    }
+
+    /* ── TEXAS SLIDE ── */
+    #slide-texas {
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(36,135,190,0.1) 0%, transparent 55%),
+        var(--bg-primary);
+    }
+
+    /* ── CLOSING ── */
+    #slide-closing {
+      background:
+        radial-gradient(ellipse at 40% 50%, rgba(8,48,83,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 75% 60%, rgba(36,135,190,0.1) 0%, transparent 50%),
+        var(--bg-primary);
+      text-align: center;
+      align-items: center;
+    }
+
+    /* ── MEDIA PLAN TOGGLE ── */
+    .plan-toggle-wrap { margin-top: 20px; }
+    .plan-tabs {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 24px;
+    }
+    .plan-tab {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 9px 28px;
+      background: transparent;
+      color: var(--white-dim);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .plan-tab:first-child { border-right: 1px solid var(--border-strong); }
+    .plan-tab.active {
+      background: var(--smp-blue);
+      color: var(--white);
+    }
+    .plan-tab:hover:not(.active) { background: rgba(255,255,255,0.06); color: var(--white); }
+    .plan-panel { display: none; }
+    .plan-panel.active { display: block; }
+
+    .plan-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .plan-table thead tr { border-bottom: 1px solid var(--border-strong); }
+    .plan-table th {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--smp-light); padding: 8px 12px 8px 0;
+      text-align: left;
+    }
+    .plan-table th:last-child { text-align: right; }
+    .plan-table td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--border); color: var(--white-dim); vertical-align: top; }
+    .plan-table td:first-child { color: var(--white); font-weight: 500; }
+    .plan-table td:last-child { text-align: right; }
+    .plan-table tr:last-child td { border-bottom: none; }
+    .alloc-bar-wrap { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+    .alloc-bar {
+      height: 6px; border-radius: 3px;
+      background: var(--smp-blue);
+      flex-shrink: 0;
+    }
+    .alloc-bar.gold { background: var(--gold); }
+    .alloc-pct { font-family: 'Oswald', sans-serif; font-size: 15px; font-weight: 600; color: var(--white); min-width: 38px; text-align: right; }
+    .plan-footnote { font-size: 11px; color: var(--white-dimmer); margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+    /* ── AD MOCKUPS ── */
+    .ad-showcase { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px; }
+    .ad-frame {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #000;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .ad-frame .ad-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ad-frame .ad-overlay {
+      position: relative; z-index: 2;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      padding: 14px 16px 12px;
+    }
+    .ad-frame .ad-tag {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--smp-light);
+      margin-bottom: 5px;
+    }
+    .ad-frame .ad-title { font-family: 'Oswald', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.1; }
+    .ad-frame .ad-paid { font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 5px; }
+    .ad-frame .ad-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(36,135,190,0.7); border: 2px solid rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; z-index: 3;
+    }
+    .ad-label {
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--white-dimmer); margin-top: 8px; text-align: center;
+    }
+
+    /* ── INFLUENCER SECTION ── */
+    #slide-influencer {
+      background:
+        radial-gradient(ellipse at 80% 30%, rgba(36,135,190,0.08) 0%, transparent 50%),
+        var(--bg-primary);
+    }
+    .creator-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 20px; }
+    .creator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .creator-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--smp-dark), var(--smp-blue));
+      border: 2px solid var(--border-strong);
+      margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .creator-handle { font-size: 12px; font-weight: 600; color: var(--smp-light); margin-bottom: 3px; }
+    .creator-name   { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .creator-follow { font-family: 'Oswald', sans-serif; font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+    .creator-niche  { font-size: 11px; color: var(--white-dimmer); margin-bottom: 6px; }
+    .creator-location { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--smp-light); }
+    .tiktok-embeds { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+    .tiktok-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .tiktok-wrap .tt-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--smp-light); }
+    .tiktok-wrap .tt-context { font-size: 12px; color: var(--white-dim); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .slide { padding: 80px 32px 48px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .div-stats { grid-template-columns: repeat(2,1fr); }
+      .callout-blocks { grid-template-columns: 1fr; }
+      #nav-dots { display: none; }
+      .flow-row { flex-direction: column; }
+    }
+    @media (max-width: 768px) {
+      #deck { scroll-snap-type: none; overflow-y: auto; height: auto; }
+      .slide { min-height: auto; padding: 72px 24px 48px; }
+      #slide-counter { display: none; }
+    }
+    @media print {
+      #topbar, #nav-dots { display: none; }
+      #deck { overflow: visible; height: auto; scroll-snap-type: none; }
+      .slide { break-after: page; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<header id="topbar">
+  <div class="brands">
+    <span class="smp-name">Senate Majority PAC</span>
+    <span class="sep">×</span>
+    <span class="ms-name">Middle Seat</span>
+  </div>
+  <div class="right">
+    <span id="slide-counter">01 / 15</span>
+    <button id="pdf-btn" onclick="window.print()">↓ Save PDF</button>
+  </div>
+</header>
+
+<!-- NAV DOTS -->
+<nav id="nav-dots" aria-label="Slide navigation"></nav>
+
+<!-- DECK -->
+<main id="deck">
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1 OF 3 — THE OPPORTUNITY
+══════════════════════════════════════════════════════ -->
+
+  <!-- S1 · 01 HERO -->
+  <section class="slide" id="slide-hero">
+
+    <!-- Animated Texas flag — Giphy GIF -->
+    <div class="texas-flag-wrap" aria-hidden="true">
+      <img class="texas-flag" src="https://media.giphy.com/media/do0d1xs6iiMSWYMSsC/giphy.gif" alt="Texas flag waving in the wind">
+    </div>
+
+    <div class="section-label">Section 1 of 3 &nbsp;·&nbsp; The Opportunity</div>
+    <div class="eyebrow">2026 Texas Senate · Media Proposal</div>
+    <div class="candidate-tag">★ Democratic Nominee &nbsp;·&nbsp; James Talarico &nbsp;·&nbsp; vs. Cornyn or Paxton (GOP runoff May 26)</div>
+    <h1>The Road to<br/>the Senate<br/>Runs Through Texas.</h1>
+    <p class="sub">A paid media partnership proposal from Middle Seat for Senate Majority PAC's 2026 battleground program.</p>
+    <div class="hero-meta">
+      <span>March 2026</span>
+      <span>Confidential — Not for Distribution</span>
+      <span>senatemajority.com × middleseat.co</span>
+    </div>
+  </section>
+
+  <!-- S1 · 02 THE RACE -->
+  <section class="slide" id="slide-race">
+    <div class="eyebrow">The Race</div>
+    <h2>Talarico vs. Cornyn or Paxton</h2>
+    <div class="accent-rule"></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white-dimmer);">SMP 2026 Core States:</span>
+      <span class="state-pill featured">★ Texas</span>
+      <span class="state-pill target">Georgia</span>
+      <span class="state-pill target">North Carolina</span>
+      <span class="state-pill target">Alaska</span>
+      <span class="state-pill target">Maine</span>
+      <span class="state-pill target">Michigan</span>
+      <span class="state-pill target">New Hampshire</span>
+      <span class="state-pill target">Iowa</span>
+      <span class="state-pill target">Ohio</span>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; margin-top:4px;">
+
+      <!-- Talarico -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:20px;align-items:flex-start;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/James_Talarico_Press_Conference_%28cropped%29.jpg/250px-James_Talarico_Press_Conference_%28cropped%29.jpg"
+            alt="James Talarico"
+            style="width:100px;height:100px;object-fit:cover;object-position:top;border-radius:6px;border:2px solid var(--smp-blue);flex-shrink:0;"/>
+          <div>
+            <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--smp-light);margin-bottom:4px;">Democratic Nominee</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;letter-spacing:0.03em;line-height:1.1;">James Talarico</div>
+            <div style="font-size:12px;color:var(--white-dimmer);margin-top:3px;">Age 36 · Texas State House · 8th-Generation Texan</div>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--smp-blue);">
+          <h3 style="margin-bottom:10px;">Who He Is</h3>
+          <ul class="bullet-list">
+            <li>8th-generation Texan — deep roots the GOP can't match</li>
+            <li>Former public school teacher, Round Rock ISD (Teach For America)</li>
+            <li>M.Div · Austin Presbyterian Theological Seminary</li>
+            <li>Texas House member since 2017 — passed insulin cap, school funding, Rx access bills</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(212,150,26,0.07);border-color:rgba(212,150,26,0.25);">
+          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">SMP Role — Independent Expenditure</div>
+          <p style="font-size:13px;">SMP operates independently of the Talarico campaign. The IE program runs affirmative support for Talarico and contrast attacks on the GOP nominee — messaging strategy shifts depending on who emerges from the May 26 Republican runoff.</p>
+        </div>
+      </div>
+
+      <!-- GOP opponents -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="border:1px solid var(--border);border-radius:6px;padding:20px;background:var(--bg-card);">
+          <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">GOP Runoff — May 26, 2026 — Winner Faces Talarico in November</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="border-right:1px solid var(--border);padding-right:16px;">
+              <div style="font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;margin-bottom:3px;">John Cornyn</div>
+              <div style="font-size:11px;color:var(--white-dimmer);margin-bottom:10px;">Incumbent Senator · In GOP Runoff</div>
+              <ul class="bullet-list" style="margin-top:0;">
+                <li>Voted against abortion rights protections</li>
+                <li>Opposed gun legislation after Uvalde massacre</li>
+                <li>Voted to cut Medicare and Social Security</li>
+                <li>Backed Trump's 2020 election denial</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;margin-bottom:3px;">Ken Paxton</div>
+              <div style="font-size:11px;color:var(--white-dimmer);margin-bottom:10px;">TX Attorney General · In GOP Runoff</div>
+              <ul class="bullet-list" style="margin-top:0;">
+                <li>Impeached by Texas House in 2023</li>
+                <li>FBI investigation — bribery allegations</li>
+                <li>Enforced near-total abortion ban</li>
+                <li>Sued to overturn 2020 election results</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--gold);">
+          <h3 style="margin-bottom:8px;">The Contrast Either Way</h3>
+          <p>Cornyn gives SMP a clean record-based contrast. Paxton gives SMP corruption and chaos. Both are on the wrong side of abortion, healthcare, and voters' economic concerns. The prolonged runoff weakens whichever nominee emerges — and gives SMP a head start on defining them.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+          <div class="stat-block"><div class="stat-num" style="font-size:28px;">8.6M</div><div class="stat-label">Texas likely voters</div></div>
+          <div class="stat-block"><div class="stat-num" style="font-size:28px;">64%</div><div class="stat-label">Live in suburbs — overindex vs. national</div></div>
+          <div class="stat-block"><div class="stat-num" style="font-size:28px;">21%</div><div class="stat-label">Hispanic likely voters — underreached</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2 OF 3 — THE PROGRAM
+══════════════════════════════════════════════════════ -->
+
+  <!-- S2 · 03 STRATEGY -->
+  <section class="slide" id="slide-strategy">
+    <div class="section-label">Section 2 of 3 &nbsp;·&nbsp; The Program</div>
+    <div class="eyebrow">Messaging Strategy</div>
+    <h2>The Message. The Attack. The Plan.</h2>
+    <div class="accent-rule"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:4px;">
+
+      <!-- Talarico affirmative messaging from red box -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="border-top:3px solid var(--smp-blue);border-left:none;">
+          <div class="card-num">Affirmative Program — Talarico Narrative</div>
+          <h3 style="margin-bottom:10px;">Fighter for Regular Texans</h3>
+          <p style="font-size:13px;margin-bottom:12px;">Voters need to know Talarico has taken on billionaire mega-donors and their puppet politicians — and won. This isn't just a fight, it's a record.</p>
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--smp-light);margin-bottom:8px;">He delivered:</div>
+          <ul class="bullet-list">
+            <li>Increased funding for public schools and raised teacher pay</li>
+            <li>Capped the cost of insulin at $25 per month</li>
+            <li>Allowed Texas to import affordable prescription drugs from Canada</li>
+            <li>Banned health insurance companies from steering patients to hospitals that overcharge</li>
+          </ul>
+          <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--smp-light);margin-top:14px;margin-bottom:8px;">He stood up:</div>
+          <ul class="bullet-list">
+            <li>Blocked private school vouchers for the mega-rich like Elon Musk</li>
+            <li>Fought the state's extreme abortion ban</li>
+            <li>Blocked Texas politicians' effort to redraw district lines to rig elections</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- IE attack plan — two-path -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card" style="border-top:3px solid var(--gold);border-left:none;">
+          <div class="card-num">IE Attack Program — Pending May 26 Runoff</div>
+          <h3 style="margin-bottom:10px;">Two Attack Tracks. One Will Activate.</h3>
+          <p style="font-size:13px;margin-bottom:14px;">SMP's IE program runs two parallel attack tracks — one for each opponent. We develop both now, so the moment the runoff is called on May 26, SMP goes up.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:rgba(212,150,26,0.06);border:1px solid rgba(212,150,26,0.2);border-radius:5px;padding:14px;">
+              <div style="font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;margin-bottom:8px;color:var(--gold);">If Paxton Wins</div>
+              <ul class="bullet-list" style="margin-top:0;">
+                <li>Impeachment — Texas House voted to remove him</li>
+                <li>FBI bribery investigation — alleged favors for donor</li>
+                <li>Extreme abortion enforcement against Texas women</li>
+                <li>Sued to overturn your vote in 2020</li>
+              </ul>
+            </div>
+            <div style="background:rgba(36,135,190,0.06);border:1px solid rgba(36,135,190,0.2);border-radius:5px;padding:14px;">
+              <div style="font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;margin-bottom:8px;color:var(--smp-light);">If Cornyn Wins</div>
+              <ul class="bullet-list" style="margin-top:0;">
+                <li>Voted against gun safety after Uvalde — in his own state</li>
+                <li>Voted to cut Medicare and Social Security</li>
+                <li>Voted against abortion rights protections</li>
+                <li>Backed Trump's effort to overturn Texas votes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Priority Audiences</h3>
+          <ul class="bullet-list">
+            <li>Likely Democratic primary voters — statewide voter file</li>
+            <li>Top 100 zip codes by Dem primary voter concentration</li>
+            <li>Suburban persuadables in DFW, Houston, Austin rings</li>
+            <li>Latino voters — authentic Spanish-language creative, not translations</li>
+            <li>Low-propensity Dems in secondary markets (via digital, not broadcast)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- S2 · 04 DIGITAL PLAN -->
+  <section class="slide" id="slide-digital">
+    <div class="eyebrow">Digital Persuasion Program</div>
+    <h2>Where Voters Are. How We Reach Them.</h2>
+    <div class="accent-rule"></div>
+    <p style="max-width:640px;margin-bottom:0;">Built on proprietary audience data for <strong style="color:var(--white);">8.6M Texas Likely Voters</strong> and the Talarico campaign's audience priorities. Digital-only — no broadcast TV. Every dollar targeted to a specific voter in a specific zip code.</p>
+
+    <div class="plan-toggle-wrap">
+      <div class="plan-tabs">
+        <button class="plan-tab active" onclick="switchPlan('streaming', this)">📺 &nbsp;Premium Streaming + FAST</button>
+        <button class="plan-tab" onclick="switchPlan('youtube', this)">▶ &nbsp;YouTube + Zip Targeting</button>
+        <button class="plan-tab" onclick="switchPlan('secondary', this)">📍 &nbsp;Secondary Markets</button>
+      </div>
+
+      <!-- PRIORITY 1: STREAMING + FAST -->
+      <div class="plan-panel active" id="plan-streaming">
+        <div style="background:rgba(36,135,190,0.07);border:1px solid var(--border-strong);border-radius:6px;padding:14px 18px;margin-bottom:16px;display:flex;gap:24px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--smp-light);font-weight:500;">📌 Priority 1 — Statewide voter file, 1-to-1 targeting</span>
+          <span style="font-size:12px;color:var(--white-dimmer);">Focus markets: <strong style="color:var(--white);">San Antonio · Harlingen–McAllen · Austin</strong></span>
+          <span style="font-size:12px;color:var(--white-dimmer);">Coverage: <strong style="color:var(--white);">90% of Texas likely voters reachable via streaming</strong></span>
+        </div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th style="width:24%">Platform / Service</th>
+              <th style="width:32%">Audience Rationale</th>
+              <th style="width:22%">Format &amp; Targeting</th>
+              <th style="width:22%;text-align:right;">Budget Alloc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Premium CTV<br/><span style="font-size:11px;color:var(--white-dimmer);">Hulu · Peacock · Paramount+ · HBO Max</span></td>
+              <td>YouTube TV scores <span style="color:var(--gold);font-weight:600;">95</span> (highest streaming service). ESPN+ <span style="color:var(--gold);font-weight:600;">84</span>. Combined streaming reaches <span style="color:var(--gold);font-weight:600;">90%</span> of TX likely voters</td>
+              <td>:30/:15 non-skip · Voter file HH match · Sports adjacency for baseball (index 205) and football (index 194)</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar gold" style="width:70px;"></div><span class="alloc-pct">40%</span></div></td>
+            </tr>
+            <tr>
+              <td>FAST Channels<br/><span style="font-size:11px;color:var(--white-dimmer);">Tubi · Pluto TV · Samsung TV+ · Xumo</span></td>
+              <td>Free streaming indexes <span style="color:var(--gold);font-weight:600;">56</span> — lower index score but uniquely reaches lower-income and rural likely voters not on premium tiers. Extends statewide 1-1 coverage.</td>
+              <td>:30/:15 · Voter file match · Spanish-language placements on Tubi for RGV/SA/Houston</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar" style="width:36px;"></div><span class="alloc-pct">20%</span></div></td>
+            </tr>
+            <tr>
+              <td>Amazon Prime Video<br/><span style="font-size:11px;color:var(--white-dimmer);">Prime Video Ads</span></td>
+              <td><span style="color:var(--gold);font-weight:600;">66% coverage</span> among TX likely voters, index <span style="color:var(--gold);font-weight:600;">109</span> — outperforms the national average. Especially strong with 35–54 suburban households.</td>
+              <td>:30/:15 · HH IP match · Suburban geo-priority (Collin, Fort Bend, Williamson, Denton counties)</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar gold" style="width:24px;"></div><span class="alloc-pct">15%</span></div></td>
+            </tr>
+            <tr>
+              <td>Audio Streaming<br/><span style="font-size:11px;color:var(--white-dimmer);">Spotify · Pandora · iHeartRadio</span></td>
+              <td>Podcasts score <span style="color:var(--gold);font-weight:600;">88</span>, 85% coverage, 11% of media time. Apple Podcasts index <span style="color:var(--gold);font-weight:600;">127</span>. Reaches commuters and mobile voters missed by CTV.</td>
+              <td>:30 audio spot · Voter file match · News/politics podcast adjacency</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar" style="width:20px;"></div><span class="alloc-pct">10%</span></div></td>
+            </tr>
+            <tr>
+              <td>Meta / Instagram<br/><span style="font-size:11px;color:var(--white-dimmer);">Facebook · Instagram · Reels</span></td>
+              <td>Facebook reaches <span style="color:var(--gold);font-weight:600;">81%</span> of TX likely voters — highest coverage of any social platform. 13% time spent. Instagram 58% coverage. Broadest digital touchpoint available.</td>
+              <td>Video :15/:30 · Stories · Reels · Voter file custom audience + lookalike</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar gold" style="width:24px;"></div><span class="alloc-pct">15%</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="plan-footnote">Priority markets (San Antonio, Harlingen–McAllen, Austin) per Talarico campaign guidance. Voter file onboarding via LiveRamp.</div>
+      </div>
+
+      <!-- PRIORITY 2: YOUTUBE + ZIP TARGETING -->
+      <div class="plan-panel" id="plan-youtube">
+        <div style="background:rgba(36,135,190,0.07);border:1px solid var(--border-strong);border-radius:6px;padding:14px 18px;margin-bottom:16px;display:flex;gap:24px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--smp-light);font-weight:500;">📌 Priority 2 — Top 100 zip codes, highest Dem primary voter concentration</span>
+          <span style="font-size:12px;color:var(--white-dimmer);">YouTube coverage among TX likely voters: <strong style="color:var(--white);">78%</strong></span>
+        </div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th style="width:24%">Platform</th>
+              <th style="width:32%">Audience Rationale</th>
+              <th style="width:22%">Format &amp; Targeting</th>
+              <th style="width:22%;text-align:right;">Budget Alloc</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>YouTube In-Stream<br/><span style="font-size:11px;color:var(--white-dimmer);">Skippable + Non-skip</span></td>
+              <td><span style="color:var(--gold);font-weight:600;">78% coverage</span> among TX likely voters. 13% of all digital media time spent on YouTube. Strong news, sports, and politics content adjacency.</td>
+              <td>:30 skippable · :15 non-skip · :06 bumper · Voter list upload + zip-code geo fence · Top 100 Dem-concentration zips</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar gold" style="width:60px;"></div><span class="alloc-pct">45%</span></div></td>
+            </tr>
+            <tr>
+              <td>Zip-Code Premium Streaming<br/><span style="font-size:11px;color:var(--white-dimmer);">Hulu · Peacock geo-targeted</span></td>
+              <td>Layering zip-code geo-targeting on top of premium CTV compounds frequency in the highest-concentration Dem neighborhoods — the same approach the Talarico campaign recommended for their highest-value voter universe.</td>
+              <td>:30/:15 · Zip-code geo fence · Top 100 Dem primary concentration zips · Voter file match layer</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar" style="width:40px;"></div><span class="alloc-pct">30%</span></div></td>
+            </tr>
+            <tr>
+              <td>Nextdoor<br/><span style="font-size:11px;color:var(--white-dimmer);">Neighborhood-Level Targeting</span></td>
+              <td>Nextdoor indexes <span style="color:var(--gold);font-weight:600;">121</span> — highest of any social platform for this audience. Neighborhood-level targeting perfectly maps to zip-code-based Dem voter concentration strategy.</td>
+              <td>Sponsored posts · Neighborhood ads · Suburban focus: Collin, Fort Bend, Williamson, Denton, Travis counties</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar" style="width:18px;"></div><span class="alloc-pct">15%</span></div></td>
+            </tr>
+            <tr>
+              <td>LinkedIn<br/><span style="font-size:11px;color:var(--white-dimmer);">Professional Targeting</span></td>
+              <td>LinkedIn indexes <span style="color:var(--gold);font-weight:600;">121</span> with <span style="color:var(--gold);font-weight:600;">77% coverage</span> — the likely voter audience is heavily educated (59% Bachelor's or higher) and suburban. LinkedIn reaches them at work context.</td>
+              <td>Video + sponsored content · Education and healthcare worker targeting · Zip-code geo overlay</td>
+              <td><div class="alloc-bar-wrap"><div class="alloc-bar gold" style="width:12px;"></div><span class="alloc-pct">10%</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="plan-footnote">Per Talarico campaign guidance: "Likely Democratic primary voters in the 100 zip codes with the highest concentration of likely Democratic primary voters also need to see these messages on YouTube and other zip-code based, premium streaming platforms."</div>
+      </div>
+
+      <!-- PRIORITY 3: SECONDARY MARKETS -->
+      <div class="plan-panel" id="plan-secondary">
+        <div style="background:rgba(212,150,26,0.06);border:1px solid rgba(212,150,26,0.2);border-radius:6px;padding:14px 18px;margin-bottom:16px;">
+          <span style="font-size:12px;color:var(--gold);font-weight:500;">📌 Priority 3 — Secondary markets · Mail-equivalent digital reach</span>
+          <p style="font-size:12px;color:var(--white-dimmer);margin-top:4px;">The Talarico campaign identified 15 secondary Texas markets for mail. SMP's digital program delivers equivalent reach via programmatic and social — faster, cheaper, and with performance tracking mail can't provide.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Abilene–Sweetwater</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Amarillo</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Beaumont–Port Arthur</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Corpus Christi</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Univision digital</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">El Paso</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Spanish-language CTV</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Laredo</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">Meta · Spanish-language CTV · ViX</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Lubbock</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Odessa–Midland</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">San Angelo</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">Meta · YouTube · Display</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Sherman–Ada, OK</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">Meta · YouTube · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Shreveport, LA</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Tyler–Longview area</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Victoria</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">Meta · YouTube · Display</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Waco–Temple–Bryan</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">YouTube · Meta · Programmatic</div>
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:10px 12px;">
+            <div style="font-size:11px;font-weight:600;margin-bottom:2px;">Wichita Falls</div>
+            <div style="font-size:10px;color:var(--white-dimmer);">Meta · YouTube · Programmatic</div>
+          </div>
+        </div>
+        <div class="plan-footnote">Per Talarico campaign: these 15 markets were recommended for mail contact. SMP's digital IE program delivers the same reach — with real-time performance data and the ability to optimize mid-flight. All voter file targeting via LiveRamp onboarding.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 · 05 CREATORS -->
+  <section class="slide" id="slide-creators">
+    <div class="eyebrow">Influencer &amp; Creator Strategy</div>
+    <h2>Texas Voices That Reach Voters Under 45</h2>
+    <div class="accent-rule"></div>
+    <p style="max-width:640px;">Ads alone don't reach younger Texans. Partnering with Texas creators on TikTok and Instagram puts SMP's message in front of persuadable audiences that standard placements miss — from someone they already follow, not a political ad.</p>
+    <div class="creator-grid">
+      <div class="creator-card">
+        <div class="creator-avatar">GG</div>
+        <div class="creator-name">Golloria George</div>
+        <div class="creator-handle">@golloria</div>
+        <div class="creator-follow">3.3M+</div>
+        <div class="creator-niche">Beauty &amp; Inclusivity</div>
+        <div class="creator-location">📍 Austin, TX</div>
+        <p style="font-size:11px;color:var(--white-dim);margin-top:8px;line-height:1.5;">TIME100 Creators 2025. Covers representation and social justice. 3.3M followers skew young women — exactly the Texas audience Talarico needs to win.</p>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">LD</div>
+        <div class="creator-name">Leana Deeb</div>
+        <div class="creator-handle">@leanadeeb</div>
+        <div class="creator-follow">11.3M</div>
+        <div class="creator-niche">Fitness &amp; Lifestyle</div>
+        <div class="creator-location">📍 Texas</div>
+        <p style="font-size:11px;color:var(--white-dim);margin-top:8px;line-height:1.5;">One of the largest Texas-based accounts on TikTok. Faith-centered fitness content, 6%+ engagement rate. Her audience indexes heavily toward suburban Texas women 18–34.</p>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">MH</div>
+        <div class="creator-name">Madison Humphrey</div>
+        <div class="creator-handle">@madison.humphreyy</div>
+        <div class="creator-follow">TikTok Discover '26</div>
+        <div class="creator-niche">Comedy &amp; Lifestyle</div>
+        <div class="creator-location">📍 Texas</div>
+        <p style="font-size:11px;color:var(--white-dim);margin-top:8px;line-height:1.5;">Named to TikTok's official 2026 Discover List. Couple comedy content — high share rate, audience skews young Texas women 18–29.</p>
+      </div>
+      <div class="creator-card">
+        <div class="creator-avatar">AD</div>
+        <div class="creator-name">Aamir Dassat</div>
+        <div class="creator-handle">@sixspeed.official</div>
+        <div class="creator-follow">TikTok Discover '26</div>
+        <div class="creator-niche">Automotive &amp; Lifestyle</div>
+        <div class="creator-location">📍 Texas</div>
+        <p style="font-size:11px;color:var(--white-dim);margin-top:8px;line-height:1.5;">TikTok's 2026 Discover List. Automotive and lifestyle content — audience skews young Texas men 18–34, a demo most political ads don't reach.</p>
+      </div>
+    </div>
+    <div class="tiktok-embeds" style="margin-top:28px;">
+      <div class="tiktok-wrap">
+        <div class="tt-label">Golloria George · @golloria · Austin, TX · 3.3M followers</div>
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@golloria/video/7561273759227809037" data-video-id="7561273759227809037" style="max-width:325px;min-width:280px;border:none;"><section></section></blockquote>
+        <div class="tt-context">Sample content. Partnership would involve issue-specific messaging aligned with Talarico's education and rights record — in Golloria's voice, not a scripted ad.</div>
+      </div>
+      <div class="tiktok-wrap">
+        <div class="tt-label">Leana Deeb · @leanadeeb · Texas · 11.3M followers</div>
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@leanadeeb/video/7490718200653466911" data-video-id="7490718200653466911" style="max-width:325px;min-width:280px;border:none;"><section></section></blockquote>
+        <div class="tt-context">Sample content. Partnership would focus on healthcare costs and economic security — the pocketbook issues her audience already talks about.</div>
+      </div>
+    </div>
+  </section>
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3 OF 3 — MIDDLE SEAT
+══════════════════════════════════════════════════════ -->
+
+  <!-- S3 · 06 WHY MIDDLE SEAT -->
+  <section class="slide" id="slide-middleseat">
+    <div class="section-label">Section 3 of 3 &nbsp;·&nbsp; Middle Seat</div>
+    <div class="eyebrow">Why Middle Seat</div>
+    <h2>Built for Exactly This Program</h2>
+    <div class="accent-rule"></div>
+
+    <!-- Beto 2018 — loud Texas credential -->
+    <div style="background:rgba(212,150,26,0.07);border:2px solid var(--gold);border-radius:8px;padding:22px 28px;margin-bottom:20px;position:relative;overflow:hidden;">
+      <!-- Big watermark star -->
+      <div aria-hidden="true" style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:200px;line-height:1;color:rgba(212,150,26,0.07);pointer-events:none;font-family:serif;">★</div>
+      <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-family:'Oswald',sans-serif;">Middle Seat Texas Experience</div>
+      <div style="display:flex;gap:40px;align-items:center;flex-wrap:wrap;position:relative;z-index:1;">
+        <div style="flex-shrink:0;text-align:center;border-right:2px solid rgba(212,150,26,0.3);padding-right:40px;">
+          <div style="font-family:'Caderia','Rye',serif;font-size:clamp(52px,6vw,88px);line-height:1;color:var(--gold);letter-spacing:0.02em;">200K</div>
+          <div style="font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:var(--white-dim);margin-top:4px;">votes short of history</div>
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <div style="font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,30px);font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);line-height:1.1;margin-bottom:10px;">Beto O'Rourke for Senate<br/><span style="color:var(--gold);">Texas, 2018</span></div>
+          <p style="font-size:14px;color:var(--white-dim);line-height:1.7;">Middle Seat ran the paid media program for the closest Senate race in Texas history. Beto came within <strong style="color:var(--white);">2.6 points</strong> — just <strong style="color:var(--white);">200,000 votes</strong> — of defeating Ted Cruz. We know Texas media markets. We know Texas voters. We know exactly what it takes to compete statewide. That experience is in the room from day one.</p>
+          <div style="display:flex;gap:20px;margin-top:14px;flex-wrap:wrap;">
+            <div style="font-size:12px;color:var(--white-dimmer);">📍 All 5 major Texas markets worked</div>
+            <div style="font-size:12px;color:var(--white-dimmer);">📺 Statewide broadcast + digital program</div>
+            <div style="font-size:12px;color:var(--white-dimmer);">🗳 Largest Dem TX Senate vote in decades</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="border-left:3px solid var(--smp-blue);">
+          <h3 style="margin-bottom:10px;">In-House Buying — Every Dollar Working</h3>
+          <p>Direct buyer relationships with every CTV, streaming, and digital platform across all Texas markets. No subcontractors, no middlemen, no markup. One transparent fee, maximum reach.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+            <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center;">
+              <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:var(--white-dim);line-height:1.4;">Agency model:<br/>fees, markups, subcontractors</div>
+            </div>
+            <div style="background:rgba(36,135,190,0.08);border:1px solid var(--border-strong);border-radius:4px;padding:10px;text-align:center;">
+              <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:var(--gold);line-height:1.4;">Middle Seat:<br/>one flat fee, zero markup</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Creative</h3>
+          <p>In-house creative for both the affirmative Talarico program and the IE attack tracks. We develop parallel creative for both Paxton and Cornyn scenarios now — so SMP can go up the night of May 26.</p>
+          <ul class="bullet-list" style="margin-top:10px;">
+            <li>:30/:15 CTV and streaming spot production</li>
+            <li>Digital :15 and :06 formats native to each platform</li>
+            <li>Spanish-language creative — native, not translated</li>
+            <li>Parallel production for both Paxton and Cornyn scenarios</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Reporting &amp; Partnership</h3>
+          <ul class="bullet-list" style="margin-top:0;">
+            <li>Live dashboard — spend, delivery, performance, creative analytics, 24/7</li>
+            <li>Weekly strategy calls with senior buyers, not account managers</li>
+            <li>Rapid-response creative within 48 hours of a news break</li>
+            <li>Line-item invoicing — every placement, platform, rate, and date</li>
+            <li>Post-election performance audit with documented learnings</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Fees</h3>
+          <table class="pricing-table" style="margin-top:4px;">
+            <thead><tr><th>Service</th><th style="text-align:right;">Fee</th></tr></thead>
+            <tbody>
+              <tr><td>Premium CTV / OTT buying</td><td>12% of placed media</td></tr>
+              <tr><td>YouTube / programmatic buying</td><td>12% of placed media</td></tr>
+              <tr><td>Meta / Instagram buying</td><td>12% of placed media</td></tr>
+              <tr><td>Creative production (CTV + digital)</td><td>Negotiated per project</td></tr>
+              <tr><td>Message testing + targeting architecture</td><td>Included</td></tr>
+              <tr><td>Reporting dashboard + weekly calls</td><td>Included</td></tr>
+              <tr><td>Parallel creative development (both GOP scenarios)</td><td>Included</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px;">References</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:10px;">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--white);">Tiernan Donohue</div>
+              <div style="font-size:12px;color:var(--white-dim);">Campaign Manager · Bob Casey for Senate (2024)</div>
+              <div style="font-size:12px;color:var(--smp-light);">tiernandonohue@gmail.com</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--white);">Eric Stern</div>
+              <div style="font-size:12px;color:var(--white-dim);">Deputy Campaign Manager · John Fetterman for Senate (2022)</div>
+              <div style="font-size:12px;color:var(--smp-light);">sternericw@gmail.com</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--white);">David Wysong</div>
+              <div style="font-size:12px;color:var(--white-dim);">General Consultant · Beto for Texas (2018)</div>
+              <div style="font-size:12px;color:var(--smp-light);">dmwysong@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 · 07 CLOSING -->
+  <section class="slide" id="slide-closing">
+    <div class="eyebrow">Let's Win Texas</div>
+    <h2 style="max-width:660px;">Ready to Elect James Talarico to the U.S. Senate.</h2>
+    <p style="margin-top:18px;max-width:520px;color:var(--white-dim);">An 8th-generation Texan and former teacher — up against Cornyn's record or Paxton's corruption. Senate Majority PAC has the resources and the mission. Middle Seat has the team, the Texas market relationships, and parallel creative in development for whoever comes out of the May 26 runoff. Let's build the program.</p>
+    <div style="margin-top:40px;font-size:12px;color:var(--white-dimmer);letter-spacing:0.07em;display:flex;gap:28px;flex-wrap:wrap;">
+      <span>senatemajority.com</span>
+      <span>middleseat.co</span>
+      <span>Confidential — March 2026</span>
+    </div>
+  </section>
+
+</main>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+<script>
+  const deck    = document.getElementById('deck');
+  const counter = document.getElementById('slide-counter');
+  const dotsEl  = document.getElementById('nav-dots');
+  const slides  = Array.from(deck.querySelectorAll('.slide'));
+  const total   = slides.length;
+  let current   = 0;
+
+  // Update total in counter
+  counter.textContent = '01 / ' + String(total).padStart(2,'0');
+
+  // Build nav dots
+  slides.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot' + (i === 0 ? ' active' : '');
+    btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    btn.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(btn);
+  });
+
+  function updateUI(idx) {
+    current = idx;
+    counter.textContent = String(idx + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  function goTo(idx) {
+    slides[idx].scrollIntoView({ behavior: 'smooth' });
+    updateUI(idx);
+  }
+
+  // Scroll observer
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) {
+        const i = slides.indexOf(e.target);
+        if (i !== -1) updateUI(i);
+      }
+    });
+  }, { root: deck, threshold: 0.5 });
+  slides.forEach(s => obs.observe(s));
+
+  // Media plan toggle
+  function switchPlan(type, btn) {
+    document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.plan-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('plan-' + type).classList.add('active');
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (['ArrowDown','ArrowRight',' '].includes(e.key)) {
+      e.preventDefault(); if (current < total - 1) goTo(current + 1);
+    } else if (['ArrowUp','ArrowLeft'].includes(e.key)) {
+      e.preventDefault(); if (current > 0) goTo(current - 1);
+    }
+  });
+</script>
+
+</body>
+</html>
